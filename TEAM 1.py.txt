@@ -1,0 +1,105 @@
+import streamlit as st
+import pandas as pd
+
+st.set_page_config(page_title="MarketMind AI", layout="wide")
+
+st.title("🚀 MarketMind AI")
+st.subheader("Generative AI Sales Intelligence")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Campaigns", "127")
+col2.metric("Conversion Lift", "94%")
+col3.metric("ROI", "2.3x")
+
+st.divider()
+
+# Sidebar
+st.sidebar.title("MarketMind")
+page = st.sidebar.radio(
+    "Navigation",
+    [
+        "Dashboard",
+        "Campaign Generator",
+        "Sales Pitches",
+        "Market Trends",
+        "Lead Insights",
+        "Analytics",
+        "Team",
+        "Settings",
+    ],
+)
+
+if page == "Dashboard":
+
+    st.header("Quick Actions")
+
+    col1, col2 = st.columns(2)
+
+    if col1.button("New Campaign"):
+        st.success("Campaign creation started!")
+
+    if col2.button("New Pitch"):
+        st.success("Pitch generator opened!")
+
+    st.divider()
+
+    col1, col2 = st.columns(2)
+
+    # Campaign Builder
+    with col1:
+        st.subheader("Campaign Builder")
+
+        product = st.text_input("Product", "iPhone 16 Pro")
+        audience = st.text_input("Audience", "Tech Execs 35-50")
+
+        tone = st.radio("Tone", ["Professional", "Casual", "Aggressive"])
+
+        if st.button("Generate Full Campaign"):
+            st.success("AI Campaign Generated!")
+
+            st.write("📧 Boost Productivity 40% with iPhone 16 Pro...")
+            st.write("📱 Tech execs: Tired of slow decision making...")
+
+    # Market Trends
+    with col2:
+        st.subheader("Market Trends")
+
+        data = pd.DataFrame(
+            {
+                "Month": ["Jan", "Feb", "Mar"],
+                "Salesforce": [40, 45, 42],
+                "HubSpot": [30, 38, 47],
+                "ZoomInfo": [35, 42, 48],
+            }
+        )
+
+        st.line_chart(data.set_index("Month"))
+
+        st.write("Salesforce 📉")
+        st.write("HubSpot 📈")
+        st.write("ZoomInfo ➡️")
+
+    col3, col4 = st.columns(2)
+
+    # Lead Insights
+    with col3:
+        st.subheader("Lead Insights")
+
+        leads = [
+            {"Name": "John Doe", "Score": 92, "Action": "Demo Call", "Win": 78},
+            {"Name": "Sarah K.", "Score": 87, "Action": "Follow-up", "Win": 65},
+            {"Name": "Mike R.", "Score": 76, "Action": "Email", "Win": 54},
+        ]
+
+        df = pd.DataFrame(leads)
+        st.dataframe(df)
+
+    # ROI
+    with col4:
+        st.subheader("ROI Performance")
+
+        st.metric("ROI This Month", "2.3x")
+        st.progress(0.94)
+
+        st.write("High campaign performance detected.")
